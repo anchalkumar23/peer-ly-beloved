@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Loader2 } from "lucide-react";
+import { Asterisk, Loader2 } from "lucide-react";
 
 export const Mark = ({ className = "", spin = false }) => (
   <span aria-hidden className={`inline-block text-[#FF5A5F] ${spin ? "animate-spin-slow" : ""} ${className}`}>✳</span>
@@ -7,8 +7,8 @@ export const Mark = ({ className = "", spin = false }) => (
 
 export const Logo = ({ small }) => (
   <div className="flex items-center gap-1.5" data-testid="app-logo">
-    <Mark spin className={small ? "text-xl" : "text-2xl"} />
-    <span className={`font-hand ${small ? "text-xl" : "text-2xl"} leading-none`}>peer-ly beloved</span>
+    <Asterisk aria-hidden="true" className="shrink-0 text-[#a63f30]" size={small ? 22 : 26} />
+    <span className={`${small ? "text-xl" : "text-2xl"} font-extrabold tracking-tight leading-none`}>peer-ly <em className="font-hand text-[#a63f30]">beloved.</em></span>
   </div>
 );
 
@@ -71,6 +71,6 @@ export const Eyebrow = ({ children, className = "" }) => (
 export const Splash = () => (
   <div className="min-h-screen paper-bg flex flex-col items-center justify-center gap-3" data-testid="splash-loader">
     <motion.div animate={{ rotate: 360, scale: [1, 1.2, 1] }} transition={{ repeat: Infinity, duration: 1.6 }} className="text-6xl text-[#FF5A5F]">✳</motion.div>
-    <p className="font-hand text-2xl">warming up the glue stick…</p>
+    <p className="font-hand text-2xl">Finding your way in…</p>
   </div>
 );

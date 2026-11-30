@@ -94,6 +94,7 @@ export default function People() {
         </button>
       )}
       <div className="mt-6 flex flex-col gap-6" data-testid="matches-list">
+        {!data && spin && <p role="status" className="text-sm text-[#63564c]">Looking for your kind of human…</p>}
         {!data && [0, 1].map((i) => <div key={i} className="h-60 rounded-3xl bg-white/60 border-2 border-dashed border-[#1E1E24]/30 animate-pulse" />)}
         <AnimatePresence mode="popLayout">
           {data?.matches.map((m, i) => <MatchCard key={m.id} m={m} i={i} onHi={setSheet} onHide={hide} onNotNow={notNow} />)}
@@ -101,7 +102,7 @@ export default function People() {
         {data && data.matches.length === 0 && (
           <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="text-center py-10 rounded-3xl bg-white brutal" data-testid="matches-empty">
             <p className="text-6xl">🪴</p>
-            <p className="mt-3 font-hand text-3xl">Quiet in here…</p>
+            <p className="mt-3 font-hand text-3xl">Your people might still be filling this out.</p>
             <p className="mt-2 text-sm text-[#5C5C66] px-6">No one else is visible yet. Nudge a coworker to take the quiz, then hit refresh.</p>
           </motion.div>
         )}

@@ -25,6 +25,7 @@ const Gate = () => {
   if (!done) return <Routes><Route path="/journey" element={<Journey />} /><Route path="*" element={<Navigate to="/journey" replace />} /></Routes>;
   return (
     <Routes>
+      <Route path="/" element={<Login />} />
       <Route path="/journey" element={<Journey />} />
       <Route path="/reveal" element={<Reveal />} />
       <Route path="/me" element={<MyCard />} />

@@ -1,4 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+@font-face {
+    font-family: Baskervville;
+    src: url("./assets/fonts/baskervville.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+}
+@font-face {
+    font-family: Baskervville;
+    src: url("./assets/fonts/baskervville-italic.woff2") format("woff2");
+    font-style: italic;
+    font-weight: 400 700;
+    font-display: swap;
+}
 
 @tailwind base;
 @tailwind components;
@@ -50,10 +65,7 @@
 @layer components {
     .paper-bg {
         background-color: var(--paper);
-        background-image:
-            radial-gradient(rgba(30, 30, 36, 0.06) 1px, transparent 1px),
-            repeating-linear-gradient(45deg, rgba(0, 0, 0, 0.012) 0px, rgba(0, 0, 0, 0.012) 2px, transparent 2px, transparent 4px);
-        background-size: 18px 18px, auto;
+
     }
     .grid-paper {
         background-color: #fff;
@@ -77,7 +89,7 @@
     }
     .tape-mint { background: rgba(167, 243, 208, 0.85); }
     .tape-pink { background: rgba(251, 207, 232, 0.85); }
-    .font-hand { font-family: 'Caveat Brush', cursive; letter-spacing: 0.01em; }
+    .font-hand { font-family: 'Baskervville', 'Georgia', serif; letter-spacing: -0.025em; }
     .font-mono-x { font-family: 'JetBrains Mono', monospace; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { scrollbar-width: none; }
@@ -94,6 +106,15 @@
 .animate-spin-slow { animation: spin-slow 14s linear infinite; }
 @keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); } 50% { transform: translateY(-8px) rotate(calc(var(--r, 0deg) + 3deg)); } }
 .animate-floaty { animation: floaty 4.5s ease-in-out infinite; }
+
+@keyframes personality-reaction {
+    0%, 100% { transform: none; }
+    35% { transform: translateY(-5px) rotate(-6deg) scale(1.08); }
+    72% { transform: rotate(4deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .personality-reaction { animation: personality-reaction .34s ease-out; }
+}
 
 @media (prefers-reduced-motion: reduce) {
     .animate-spin-slow, .animate-floaty { animation: none !important; }

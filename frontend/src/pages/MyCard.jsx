@@ -5,6 +5,7 @@ import { useAuth } from "@/context/AuthContext";
 import { AppShell } from "@/components/scrap/Shell";
 import { Btn, Sticker, Tape, Eyebrow } from "@/components/scrap/Scrap";
 import { Doodle } from "@/components/scrap/Doodles";
+import { PersonalityArt } from "@/components/beloved/PersonalityArt";
 import { Avatar } from "@/components/Avatar";
 import { archStyle } from "@/lib/archetypes";
 
@@ -43,7 +44,7 @@ export default function MyCard() {
             <p className="mt-2 text-sm font-semibold text-[#5C5C66]">{p.team}</p>
             <motion.div className="mt-3" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ delay: 0.35, type: "spring" }}>
               <span className={`inline-flex items-center gap-1 rounded-full brutal-sm ${st.chip} px-3 py-1 text-xs font-bold rotate-[-2deg]`} data-testid="profile-card-archetype">
-                {st.emoji} {arch.name}
+                {st.art ? <PersonalityArt id={arch.id} className="h-5 w-6 shrink-0 object-contain" /> : st.emoji} {arch.name}
               </span>
             </motion.div>
           </div>

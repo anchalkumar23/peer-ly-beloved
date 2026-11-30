@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { motion } from "framer-motion";
 import { IdCard, Users, Inbox, Settings, ShieldCheck } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
@@ -12,12 +12,17 @@ export const Frame = ({ children, className = "" }) => (
   </div>
 );
 
-export const TopBar = ({ right }) => (
-  <header className="sticky top-0 z-40 bg-[#F9F6F0]/85 backdrop-blur-md border-b-2 border-[#1E1E24] px-4 h-14 flex items-center justify-between">
-    <Logo small />
-    {right}
-  </header>
-);
+export const TopBar = ({ right }) => {
+  const { user } = useAuth();
+  return (
+    <header className="sticky top-0 z-40 bg-[#F9F6F0]/85 backdrop-blur-md border-b-2 border-[#1E1E24] px-4 h-14 flex items-center justify-between">
+      {user?.profile?.completed_at ? (
+        <Link to="/" aria-label="Peer-ly Beloved home"><Logo small /></Link>
+      ) : <Logo small />}
+      {right}
+    </header>
+  );
+};
 
 const TABS = [
   { to: "/me", label: "My card", icon: IdCard, id: "card" },

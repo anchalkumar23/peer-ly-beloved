@@ -1,5 +1,6 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { Check } from "lucide-react";
+import { PersonalityArt } from "@/components/beloved/PersonalityArt";
 import { Sticker } from "@/components/scrap/Scrap";
 
 const SECTION_META = {
@@ -10,6 +11,14 @@ const SECTION_META = {
   you: { title: "Very you", color: "purple", emoji: "✨" },
 };
 export { SECTION_META };
+
+const COMPANIONS = {
+  everyday: "soft_landing",
+  pop: "rabbit_hole",
+  out: "side_quest",
+  work: "group_chat",
+  you: "soft_landing",
+};
 
 const Tick = ({ selected, multi, className = "" }) => (
   <span className={`shrink-0 h-6 w-6 grid place-items-center border-2 border-[#1E1E24] ${multi ? "!rounded-[5px]" : "rounded-full"} ${selected ? "bg-[#FF5A5F]" : "bg-white"} ${className}`}>
@@ -70,7 +79,10 @@ export const QuestionStep = ({ q, answer, onChange, index, total }) => {
     <div>
       <div className="flex items-center justify-between">
         <Sticker color={meta.color} rotate={-2}>{meta.emoji} {meta.title}</Sticker>
-        <span className="font-mono-x text-xs text-[#5C5C66]" data-testid="question-counter">Q{index}/{total}</span>
+        <div className="flex items-center gap-3">
+          <PersonalityArt id={COMPANIONS[q.section]} reaction={sel.join(":")} className="h-10 w-14 object-contain" />
+          <span className="font-mono-x text-xs text-[#5C5C66]" data-testid="question-counter">Q{index}/{total}</span>
+        </div>
       </div>
       <h2 className="mt-4 font-hand text-[2.1rem] leading-[1.05]" data-testid="question-prompt">{q.prompt}</h2>
       <p className="mt-1 mb-5 text-sm text-[#5C5C66]">{q.multi ? "Pick as many as you like." : "Pick one."}</p>

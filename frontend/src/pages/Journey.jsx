@@ -7,7 +7,6 @@ import { api, errMsg, wordCount } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
 import { Frame, BottomBar } from "@/components/scrap/Shell";
 import { Btn, Logo, Splash } from "@/components/scrap/Scrap";
-import { ProgressDoodle } from "@/components/scrap/Doodles";
 import { WelcomeStep, NameStep, PhotoStep, TeamStep, FactsStep } from "./journey/ProfileSteps";
 import { QuestionStep } from "./journey/QuestionStep";
 import { NoteStep, ConsentStep } from "./journey/EndSteps";
@@ -29,6 +28,13 @@ const variants = {
   center: { x: 0, opacity: 1, rotate: 0 },
   exit: (d) => ({ x: d > 0 ? -60 : 60, opacity: 0, rotate: d > 0 ? -2 : 2 }),
 };
+
+function journeyMessage(value) {
+  if (value <= .25) return "Let’s get unnecessarily specific about you.";
+  if (value < .5) return "We’re past the small talk now.";
+  if (value < .8) return "This is going surprisingly well.";
+  return "A few more nosy questions.";
+}
 
 export default function Journey() {
   const { user, refresh } = useAuth();
@@ -65,7 +71,8 @@ export default function Journey() {
       firstDraft.current = true;
       setQuestions(data);
       const fromQuery = parseInt(params.get("step"), 10);
-      setStep(Math.min(Number.isFinite(fromQuery) ? fromQuery : p.step || 0, data.length + 6));
+      const savedStep = Number.isInteger(p.step) ? p.step : 0;
+      setStep(Math.max(0, Math.min(Number.isFinite(fromQuery) ? fromQuery : savedStep, data.length + 6)));
     });
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -73,6 +80,7 @@ export default function Journey() {
   if (!questions || step === null) return <Splash />;
 
   const key = steps[step];
+  const progress = (step + 1) / steps.length;
   const q = key.startsWith("q:") ? questions.find((x) => `q:${x.id}` === key) : null;
   const set = (patch) => setDraft((d) => ({ ...d, ...patch }));
 
@@ -162,7 +170,11 @@ export default function Journey() {
             }} className="h-9 w-9 grid place-items-center rounded-full brutal-sm bg-white"><X className="h-4 w-4" /></button>}
           </div>
         </div>
-        <ProgressDoodle value={(step + 1) / steps.length} label={`Step ${step + 1} of ${steps.length}`} />
+        <p className="mt-1 pb-1 text-xs text-[#63564c]" data-testid="journey-progress"
+          role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={step + 1}
+          aria-label={`Step ${step + 1} of ${steps.length}`} aria-valuetext={journeyMessage(progress)}>
+          {journeyMessage(progress)}
+        </p>
       </header>
       <main className="px-5 pt-6 pb-36 overflow-hidden">
         <AnimatePresence mode="wait" custom={dir}>

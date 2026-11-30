@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { useAuth } from "@/context/AuthContext";
 import { Frame } from "@/components/scrap/Shell";
 import { Btn, Logo, Sticker, Tape, Mark } from "@/components/scrap/Scrap";
+import { PersonalityArt } from "@/components/beloved/PersonalityArt";
 import { Doodle } from "@/components/scrap/Doodles";
 import { archStyle } from "@/lib/archetypes";
 import { celebrate } from "@/lib/confetti";
@@ -26,20 +27,21 @@ const Shuffle = () => (
 export default function Reveal() {
   const { user } = useAuth();
   const nav = useNavigate();
+  const reduceMotion = useReducedMotion();
   const arch = user.profile?.archetype;
   const st = archStyle(arch?.id);
-  const [phase, setPhase] = useState("shuffle");
+  const [phase, setPhase] = useState(reduceMotion ? "card" : "shuffle");
   const [flipped, setFlipped] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setPhase("card"), 1700);
-    return () => clearTimeout(t);
-  }, []);
+    const timer = setTimeout(() => setPhase("card"), reduceMotion ? 0 : 1700);
+    return () => clearTimeout(timer);
+  }, [reduceMotion]);
 
   const flip = () => {
     if (flipped) return;
     setFlipped(true);
-    setTimeout(() => celebrate(true), 450);
+    if (!reduceMotion) setTimeout(() => celebrate(true), 450);
   };
 
   return (
@@ -57,19 +59,24 @@ export default function Reveal() {
               <div className="flip-scene w-full max-w-[330px]">
                 <motion.button type="button" onClick={flip} data-testid="reveal-flip-card" aria-label={flipped ? arch?.name : "Tap to reveal your personality"}
                   className="relative w-full h-[440px] text-left" style={{ transformStyle: "preserve-3d" }}
-                  animate={{ rotateY: flipped ? 180 : 0 }} transition={{ duration: 0.8, ease: "easeInOut" }}>
-                  <motion.div className="flip-face absolute inset-0 rounded-3xl brutal-lg bg-[#1E1E24] text-white grid place-items-center"
-                    animate={flipped ? {} : { rotate: [-1.5, 1.5, -1.5] }} transition={{ repeat: Infinity, duration: 2.4 }}>
+                  animate={reduceMotion ? { rotateY: 0 } : { rotateY: flipped ? 180 : 0 }} transition={{ duration: reduceMotion ? 0 : 0.8, ease: "easeInOut" }}>
+                  <motion.div style={reduceMotion && flipped ? { display: "none" } : undefined} className="flip-face absolute inset-0 rounded-3xl brutal-lg bg-[#1E1E24] text-white grid place-items-center"
+                    animate={flipped || reduceMotion ? {} : { rotate: [-1.5, 1.5, -1.5] }} transition={{ repeat: Infinity, duration: 2.4 }}>
                     <Tape className="-top-3 left-1/2 -translate-x-1/2 -rotate-2" />
                     <div className="text-center">
-                      <motion.p animate={{ rotate: 360 }} transition={{ repeat: Infinity, duration: 8, ease: "linear" }} className="text-8xl text-[#FF5A5F]">✳</motion.p>
+                      <motion.p animate={reduceMotion ? {} : { rotate: 360 }} transition={{ repeat: Infinity, duration: 8, ease: "linear" }} className="text-8xl text-[#FF5A5F]">✳</motion.p>
                       <p className="mt-6 font-hand text-3xl">tap to flip</p>
                     </div>
                   </motion.div>
-                  <div className={`flip-face absolute inset-0 rounded-3xl brutal-lg ${st.bg} p-6 flex flex-col`} style={{ transform: "rotateY(180deg)" }}>
+                  <div className={`flip-face absolute inset-0 rounded-3xl brutal-lg ${st.bg} p-6 flex flex-col`}
+                    style={{ transform: reduceMotion ? undefined : "rotateY(180deg)", display: reduceMotion && !flipped ? "none" : undefined }}>
                     <Tape className="-top-3 left-8 rotate-[-6deg]" color="tape-pink" />
                     <Doodle kind={st.doodle} className="absolute top-4 right-4" color={st.accent} size={44} />
-                    <span className="text-5xl" aria-hidden>{st.emoji}</span>
+                    {st.art ? (
+                      <PersonalityArt id={arch.id} className="h-20 w-28 object-contain object-left" />
+                    ) : (
+                      <span className="text-5xl" aria-hidden>{st.emoji}</span>
+                    )}
                     <p className="mt-3 font-mono-x text-[11px] uppercase tracking-widest">you are</p>
                     <h1 className="font-hand text-[2.6rem] leading-[0.95]" data-testid="reveal-archetype-name">{arch?.name}</h1>
                     <p className="mt-2 text-sm font-semibold">{arch?.tagline}</p>
@@ -82,12 +89,12 @@ export default function Reveal() {
                 <>
                   <div className="mt-8 flex flex-wrap justify-center gap-2" data-testid="reveal-traits">
                     {(arch?.traits || []).map((t, i) => (
-                      <motion.span key={t} initial={{ scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: i % 2 ? 3 : -3 }} transition={{ delay: 0.9 + i * 0.18, type: "spring", stiffness: 300, damping: 14 }}>
+                      <motion.span key={t} initial={reduceMotion ? false : { scale: 0, rotate: -20 }} animate={{ scale: 1, rotate: i % 2 ? 3 : -3 }} transition={{ delay: reduceMotion ? 0 : 0.9 + i * 0.18, type: "spring", stiffness: 300, damping: 14 }}>
                         <Sticker color={["yellow", "pink", "mint"][i % 3]} rotate={0} className="text-sm py-1.5">{t}</Sticker>
                       </motion.span>
                     ))}
                   </div>
-                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.6 }} className="w-full mt-8 space-y-3">
+                  <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: reduceMotion ? 0 : 1.6 }} className="w-full mt-8 space-y-3">
                     <p className="text-xs text-center text-[#5C5C66]" data-testid="reveal-disclaimer">For fun, not an assessment. It says nothing about how you work.</p>
                     <Btn className="w-full" onClick={() => nav("/people")} data-testid="reveal-meet-people-btn">Meet my people →</Btn>
                     <Btn variant="paper" className="w-full" onClick={() => nav("/me")} data-testid="reveal-see-card-btn">See my scrapbook card</Btn>

@@ -1,0 +1,413 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T12:07:00.426Z",
+  "title": "Peer-ly Beloved",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Warm vermilion",
+        "tonalRamp": [
+          "oklch(15% 0.139 30.8)",
+          "oklch(26% 0.139 30.8)",
+          "oklch(38% 0.139 30.8)",
+          "oklch(49% 0.139 30.8)",
+          "oklch(61% 0.139 30.8)",
+          "oklch(72% 0.139 30.8)",
+          "oklch(84% 0.139 30.8)",
+          "oklch(95% 0.139 30.8)"
+        ]
+      },
+      "vermilion-hover": {
+        "role": "primary",
+        "displayName": "Deep vermilion",
+        "tonalRamp": [
+          "oklch(15% 0.116 30.7)",
+          "oklch(26% 0.116 30.7)",
+          "oklch(38% 0.116 30.7)",
+          "oklch(49% 0.116 30.7)",
+          "oklch(61% 0.116 30.7)",
+          "oklch(72% 0.116 30.7)",
+          "oklch(84% 0.116 30.7)",
+          "oklch(95% 0.116 30.7)"
+        ]
+      },
+      "mustard": {
+        "role": "secondary",
+        "displayName": "Mustard",
+        "tonalRamp": [
+          "oklch(15% 0.130 83.5)",
+          "oklch(26% 0.130 83.5)",
+          "oklch(38% 0.130 83.5)",
+          "oklch(49% 0.130 83.5)",
+          "oklch(61% 0.130 83.5)",
+          "oklch(72% 0.130 83.5)",
+          "oklch(84% 0.130 83.5)",
+          "oklch(95% 0.130 83.5)"
+        ]
+      },
+      "moss": {
+        "role": "secondary",
+        "displayName": "Muted moss",
+        "tonalRamp": [
+          "oklch(15% 0.029 117.9)",
+          "oklch(26% 0.029 117.9)",
+          "oklch(38% 0.029 117.9)",
+          "oklch(49% 0.029 117.9)",
+          "oklch(61% 0.029 117.9)",
+          "oklch(72% 0.029 117.9)",
+          "oklch(84% 0.029 117.9)",
+          "oklch(95% 0.029 117.9)"
+        ]
+      },
+      "step-yellow": {
+        "role": "secondary",
+        "displayName": "Soft yellow",
+        "tonalRamp": [
+          "oklch(15% 0.103 90.6)",
+          "oklch(26% 0.103 90.6)",
+          "oklch(38% 0.103 90.6)",
+          "oklch(49% 0.103 90.6)",
+          "oklch(61% 0.103 90.6)",
+          "oklch(72% 0.103 90.6)",
+          "oklch(84% 0.103 90.6)",
+          "oklch(95% 0.103 90.6)"
+        ]
+      },
+      "step-blue": {
+        "role": "secondary",
+        "displayName": "Powder blue",
+        "tonalRamp": [
+          "oklch(15% 0.025 248.1)",
+          "oklch(26% 0.025 248.1)",
+          "oklch(38% 0.025 248.1)",
+          "oklch(49% 0.025 248.1)",
+          "oklch(61% 0.025 248.1)",
+          "oklch(72% 0.025 248.1)",
+          "oklch(84% 0.025 248.1)",
+          "oklch(95% 0.025 248.1)"
+        ]
+      },
+      "step-red": {
+        "role": "secondary",
+        "displayName": "Salmon",
+        "tonalRamp": [
+          "oklch(15% 0.071 35.0)",
+          "oklch(26% 0.071 35.0)",
+          "oklch(38% 0.071 35.0)",
+          "oklch(49% 0.071 35.0)",
+          "oklch(61% 0.071 35.0)",
+          "oklch(72% 0.071 35.0)",
+          "oklch(84% 0.071 35.0)",
+          "oklch(95% 0.071 35.0)"
+        ]
+      },
+      "focus-blue": {
+        "role": "secondary",
+        "displayName": "Focus blue",
+        "tonalRamp": [
+          "oklch(15% 0.128 260.5)",
+          "oklch(26% 0.128 260.5)",
+          "oklch(38% 0.128 260.5)",
+          "oklch(49% 0.128 260.5)",
+          "oklch(61% 0.128 260.5)",
+          "oklch(72% 0.128 260.5)",
+          "oklch(84% 0.128 260.5)",
+          "oklch(95% 0.128 260.5)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Ivory paper",
+        "tonalRamp": [
+          "oklch(15% 0.017 84.6)",
+          "oklch(26% 0.017 84.6)",
+          "oklch(38% 0.017 84.6)",
+          "oklch(49% 0.017 84.6)",
+          "oklch(61% 0.017 84.6)",
+          "oklch(72% 0.017 84.6)",
+          "oklch(84% 0.017 84.6)",
+          "oklch(95% 0.017 84.6)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Dark ink",
+        "tonalRamp": [
+          "oklch(15% 0.011 73.4)",
+          "oklch(26% 0.011 73.4)",
+          "oklch(38% 0.011 73.4)",
+          "oklch(49% 0.011 73.4)",
+          "oklch(61% 0.011 73.4)",
+          "oklch(72% 0.011 73.4)",
+          "oklch(84% 0.011 73.4)",
+          "oklch(95% 0.011 73.4)"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted ink",
+        "tonalRamp": [
+          "oklch(15% 0.023 59.7)",
+          "oklch(26% 0.023 59.7)",
+          "oklch(38% 0.023 59.7)",
+          "oklch(49% 0.023 59.7)",
+          "oklch(61% 0.023 59.7)",
+          "oklch(72% 0.023 59.7)",
+          "oklch(84% 0.023 59.7)",
+          "oklch(95% 0.023 59.7)"
+        ]
+      },
+      "paper-rule": {
+        "role": "neutral",
+        "displayName": "Paper rule",
+        "tonalRamp": [
+          "oklch(15% 0.028 80.2)",
+          "oklch(26% 0.028 80.2)",
+          "oklch(38% 0.028 80.2)",
+          "oklch(49% 0.028 80.2)",
+          "oklch(61% 0.028 80.2)",
+          "oklch(72% 0.028 80.2)",
+          "oklch(84% 0.028 80.2)",
+          "oklch(95% 0.028 80.2)"
+        ]
+      },
+      "clubs-paper": {
+        "role": "neutral",
+        "displayName": "Warm club paper",
+        "tonalRamp": [
+          "oklch(15% 0.030 80.7)",
+          "oklch(26% 0.030 80.7)",
+          "oklch(38% 0.030 80.7)",
+          "oklch(49% 0.030 80.7)",
+          "oklch(61% 0.030 80.7)",
+          "oklch(72% 0.030 80.7)",
+          "oklch(84% 0.030 80.7)",
+          "oklch(95% 0.030 80.7)"
+        ]
+      },
+      "print-paper": {
+        "role": "neutral",
+        "displayName": "Photo mat",
+        "tonalRamp": [
+          "oklch(15% 0.018 89.4)",
+          "oklch(26% 0.018 89.4)",
+          "oklch(38% 0.018 89.4)",
+          "oklch(49% 0.018 89.4)",
+          "oklch(61% 0.018 89.4)",
+          "oklch(72% 0.018 89.4)",
+          "oklch(84% 0.018 89.4)",
+          "oklch(95% 0.018 89.4)"
+        ]
+      },
+      "sign-in-paper": {
+        "role": "neutral",
+        "displayName": "Sign-in paper",
+        "tonalRamp": [
+          "oklch(15% 0.017 84.6)",
+          "oklch(26% 0.017 84.6)",
+          "oklch(38% 0.017 84.6)",
+          "oklch(49% 0.017 84.6)",
+          "oklch(61% 0.017 84.6)",
+          "oklch(72% 0.017 84.6)",
+          "oklch(84% 0.017 84.6)",
+          "oklch(95% 0.017 84.6)"
+        ]
+      },
+      "field-paper": {
+        "role": "neutral",
+        "displayName": "Input paper",
+        "tonalRamp": [
+          "oklch(15% 0.014 84.6)",
+          "oklch(26% 0.014 84.6)",
+          "oklch(38% 0.014 84.6)",
+          "oklch(49% 0.014 84.6)",
+          "oklch(61% 0.014 84.6)",
+          "oklch(72% 0.014 84.6)",
+          "oklch(84% 0.014 84.6)",
+          "oklch(95% 0.014 84.6)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.000 0.0)",
+          "oklch(26% 0.000 0.0)",
+          "oklch(38% 0.000 0.0)",
+          "oklch(49% 0.000 0.0)",
+          "oklch(61% 0.000 0.0)",
+          "oklch(72% 0.000 0.0)",
+          "oklch(84% 0.000 0.0)",
+          "oklch(95% 0.000 0.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Cover display",
+        "purpose": "Upright and italic Baskervville for the opening headline."
+      },
+      "headline": {
+        "displayName": "Section headline",
+        "purpose": "Shared Baskervville voice for welcome section headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Sans-serif prose, card descriptions, and form copy."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Compact bold header links and account actions."
+      },
+      "action": {
+        "displayName": "Action",
+        "purpose": "Primary and Microsoft pill labels."
+      },
+      "caption": {
+        "displayName": "Photo caption",
+        "purpose": "Italic labels on framed prints."
+      }
+    },
+    "shadows": [
+      {
+        "name": "photo-print",
+        "value": "0 12px 24px #170a0752",
+        "purpose": "Resting shadow underneath an angled print."
+      },
+      {
+        "name": "photo-print-hover",
+        "value": "0 18px 32px #170a0779",
+        "purpose": "Deeper shadow under the enlarged print."
+      },
+      {
+        "name": "view-label",
+        "value": "0 4px 14px #280f1235",
+        "purpose": "Small shadow under the circular pointer label."
+      }
+    ],
+    "motion": [
+      {
+        "name": "welcome-ease",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "Settles cover and gallery motion quickly."
+      },
+      {
+        "name": "cover-entrance",
+        "value": "650ms",
+        "purpose": "Headline and action group settle into position."
+      },
+      {
+        "name": "cover-characters",
+        "value": "850ms",
+        "purpose": "Cover art settles after an 80ms delay."
+      },
+      {
+        "name": "print-lift",
+        "value": "420ms",
+        "purpose": "Fine-pointer hover lifts and straightens the print."
+      },
+      {
+        "name": "photo-lightbox",
+        "value": "340ms",
+        "purpose": "The lightbox enters with a small lift and scale."
+      },
+      {
+        "name": "quiz-reaction",
+        "value": "340ms",
+        "purpose": "The quiz companion reacts to a selected answer."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Resting print angles, immediate rail movement, and visible focus feedback."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stacked-layout",
+        "value": "640px"
+      },
+      {
+        "name": "full-width-actions",
+        "value": "355px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary action",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Vermilion pill for finding your people and continuing sign-in.",
+      "html": "<button type=\"button\" class=\"ds-primary\">Find My People <svg aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></button>",
+      "css": ".ds-primary { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.15rem; padding: .65rem 1.14rem; border-radius: 100px; font: 750 .89rem Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer; transition: background .2s ease, transform .22s cubic-bezier(.16, 1, .3, 1); border: 0; background: #a63f30; color: white; } .ds-primary:not(:disabled):hover { background: #843226; } .ds-primary:not(:disabled):active { transform: scale(.97); } .ds-primary:disabled { opacity: .7; } .ds-primary:focus-visible { outline: 3px solid #315ca6; outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-primary { transition: none; } }"
+    },
+    {
+      "name": "Microsoft action",
+      "kind": "button",
+      "refersTo": "button-microsoft",
+      "description": "Bordered ivory pill with the four-color Microsoft mark.",
+      "html": "<button type=\"button\" class=\"ds-microsoft\"><svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 21 21\"><path fill=\"#F25022\" d=\"M1 1h9v9H1z\"/><path fill=\"#7FBA00\" d=\"M11 1h9v9h-9z\"/><path fill=\"#00A4EF\" d=\"M1 11h9v9H1z\"/><path fill=\"#FFB900\" d=\"M11 11h9v9h-9z\"/></svg> Sign in with Microsoft</button>",
+      "css": ".ds-microsoft { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; min-height: 3.15rem; padding: .65rem 1.14rem; border-radius: 100px; font: 750 .89rem Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer; transition: background .2s ease, transform .22s cubic-bezier(.16, 1, .3, 1); border: 1px solid #cfc4b2; background: #fff9ed; color: #25211c; } .ds-microsoft:not(:disabled):hover { background: #eee3d2; } .ds-microsoft:not(:disabled):active { transform: scale(.97); } .ds-microsoft:disabled { opacity: .72; cursor: default; } .ds-microsoft:focus-visible { outline: 3px solid #315ca6; outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-microsoft { transition: none; } }"
+    },
+    {
+      "name": "Welcome navigation",
+      "kind": "nav",
+      "refersTo": "top-navigation",
+      "description": "Wordmark, in-page links, and account action arranged in a responsive masthead.",
+      "html": "<div class=\"ds-nav-wrap\"><header class=\"ds-nav-header\"><a class=\"ds-wordmark\" href=\"#main\"><svg aria-hidden=\"true\" width=\"27\" height=\"27\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 6v12M17.196 9 6.804 15M6.804 9l10.392 6\"/></svg><span>peer-ly <em>beloved.</em></span></a><nav class=\"ds-nav-links\" aria-label=\"Welcome\"><a href=\"#life\">Life at Scribbld</a><a href=\"#clubs\">Clubs</a></nav><a class=\"ds-nav-action\" href=\"#sign-in\">Sign in <svg aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></a></header></div>",
+      "css": ".ds-nav-wrap { container-type: inline-size; background: #f5efe3; border-bottom: 1px solid #cfc4b2; color: #25211c; } .ds-nav-header { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.5rem; min-height: 4.6rem; margin-inline: 1.2rem; font-family: Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif; } .ds-nav-header a { display: inline-flex; align-items: center; min-height: 44px; gap: .35rem; width: fit-content; color: inherit; text-decoration: none; font-size: .84rem; font-weight: 700; white-space: nowrap; } .ds-nav-links { display: flex; gap: 1.3rem; } .ds-nav-header .ds-wordmark { font-size: clamp(1.45rem, 2.65vw, 2.15rem); font-weight: 800; letter-spacing: -.04em; } .ds-wordmark em { font-family: Baskervville, Georgia, serif; } .ds-wordmark svg, .ds-wordmark em, .ds-nav-links a:hover, .ds-nav-action:hover { color: #a63f30; } .ds-nav-action { justify-self: end; } .ds-nav-header a:focus-visible { outline: 3px solid #315ca6; outline-offset: 4px; } @container (max-width: 640px) { .ds-nav-header { min-height: 4rem; grid-template-columns: 1fr auto; gap: .35rem 1rem; } .ds-nav-links { grid-row: 2; grid-column: 1 / -1; } }"
+    },
+    {
+      "name": "Preview field",
+      "kind": "input",
+      "refersTo": "preview-input",
+      "description": "Stacked label and paper-colored input for preview sign-in.",
+      "html": "<label class=\"ds-field\">Work email<input type=\"email\" autocomplete=\"email\" placeholder=\"you@wearescribbld.com\"></label>",
+      "css": ".ds-field { display: grid; gap: .3rem; max-width: 25rem; color: #63564c; font: 700 .83rem Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif; } .ds-field input { box-sizing: border-box; min-height: 3rem; width: 100%; border: 1px solid #998775; border-radius: .45rem; padding-inline: .75rem; background: #fffaf0; color: inherit; font: 500 1rem Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif; } .ds-field input::placeholder { color: #63564c; opacity: 1; } .ds-field input:focus-visible { outline: 3px solid #315ca6; outline-offset: 4px; }"
+    },
+    {
+      "name": "Process step",
+      "kind": "card",
+      "refersTo": "process-card",
+      "description": "Square tinted paper with an italic numeral, bold title, and short description.",
+      "html": "<div class=\"ds-process-wrap\"><article class=\"ds-step\"><span class=\"ds-step-number\" aria-hidden=\"true\">01.</span><h3>Tell us about you</h3><p>Your likes, dislikes, and oddly specific opinions.</p></article></div>",
+      "css": ".ds-process-wrap { container-type: inline-size; } .ds-step { padding: clamp(1rem, 3vw, 1.85rem); background: #efd384; color: #25211c; font-family: Plus Jakarta Sans, -apple-system, BlinkMacSystemFont, sans-serif; } .ds-step-number { display: block; margin-bottom: .55rem; font: italic 500 2rem Baskervville, Georgia, serif; } .ds-step h3 { margin: 0; font-size: 1.03rem; font-weight: 800; } .ds-step p { margin: .4rem 0 0; color: #43372e; line-height: 1.55; } @container (max-width: 640px) { .ds-step { display: grid; grid-template-columns: 2.5rem 1fr; align-items: baseline; column-gap: .65rem; } .ds-step-number { grid-row: span 2; margin: 0; } .ds-step p { margin-top: .14rem; } }"
+    },
+    {
+      "name": "Photo print",
+      "kind": "card",
+      "refersTo": "photo-print",
+      "description": "Tilted ivory print with an italic caption and fine-pointer lift.",
+      "html": "<div class=\"ds-print-preview\"><button type=\"button\" class=\"ds-print\" aria-label=\"View photo: The chai break\"><img src=\"data:image/webp;base64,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\" alt=\"Two colleagues laughing over cups of chai\" width=\"128\" height=\"128\"><span>The chai break <svg aria-hidden=\"true\" width=\"19\" height=\"19\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M7 17 17 7M7 7h10v10\"/></svg></span></button></div>",
+      "css": ".ds-print-preview { padding: 1.65rem; background: #dce1cc; } .ds-print { display: block; width: min(100%, 19rem); padding: .48rem; border: 0; background: #fffaed; color: #25211c; text-align: left; cursor: zoom-in; transform: rotate(-3deg); box-shadow: 0 12px 24px #170a0752; transition: transform .42s cubic-bezier(.16, 1, .3, 1), box-shadow .28s ease; } .ds-print img { display: block; width: 100%; height: auto; aspect-ratio: 1.16; object-fit: cover; } .ds-print span { display: flex; align-items: center; justify-content: space-between; gap: .4rem; padding: .6rem .25rem .23rem; font: italic 600 1rem Baskervville, Georgia, serif; } @media (hover: hover) and (pointer: fine) { .ds-print:hover { transform: translateY(-6px) rotate(0) scale(1.12); box-shadow: 0 18px 32px #170a0779; } } .ds-print:focus-visible { outline: 3px solid #315ca6; outline-offset: 4px; } .ds-print:focus-visible { transform: rotate(0); } @media (prefers-reduced-motion: reduce) { .ds-print { transition: none; } .ds-print:not(:focus-visible):hover { transform: rotate(-3deg); } }"
+    },
+    {
+      "name": "Gallery arrows",
+      "kind": "button",
+      "refersTo": "gallery-arrow",
+      "description": "Circular arrows with a muted outline and a dimmed rail-end state.",
+      "html": "<div class=\"ds-arrows\"><button type=\"button\" aria-label=\"Scroll to previous photos\" disabled><svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 19-7-7 7-7M19 12H5\"/></svg></button><button type=\"button\" aria-label=\"Scroll to next photos\"><svg aria-hidden=\"true\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"m12 5 7 7-7 7M5 12h14\"/></svg></button></div>",
+      "css": ".ds-arrows { display: flex; gap: .5rem; padding: .8rem; background: #dce1cc; } .ds-arrows button { display: grid; place-items: center; width: 2.85rem; min-height: 2.85rem; padding: 0; border: 1px solid #788068; border-radius: 50%; background: transparent; color: #25211c; cursor: pointer; transition: background .2s ease, color .2s ease; } .ds-arrows button:disabled { opacity: .47; cursor: default; } .ds-arrows button:not(:disabled):hover { background: #f5efe3; color: #3e211e; } .ds-arrows button:focus-visible { outline: 3px solid #315ca6; outline-offset: 4px; } @media (prefers-reduced-motion: reduce) { .ds-arrows button { transition: none; } }"
+    }
+  ],
+  "narrative": {
+    "northStar": "An illustrated welcome for familiar strangers",
+    "overview": "The supplied welcome screenshot and exported HTML establish the composition, wordmark, and palette. The accompanying design PDF supplies the archetype illustrations. Warm ivory, dark ink, vermilion italic type, and three hand-drawn characters give the cover the feel of a printed editorial. A moss-green photo wall turns everyday agency moments into captioned prints.",
+    "keyCharacteristics": [
+      "Upright ink headlines with vermilion italic emphasis.",
+      "Full-width paper color bands around a shared content alignment.",
+      "Reference artwork on the cover and recurring archetype illustrations through the quiz and personality card.",
+      "Overlapping photo prints that straighten and lift under a fine pointer."
+    ],
+    "rules": [],
+    "dos": [
+      "Do pair upright ink and vermilion italic type in display headings.",
+      "Do keep the supplied cover and archetype artwork in their established roles.",
+      "Do retain the gallery’s image credit and access by swipe, arrow controls, and keyboard.",
+      "Do keep circular controls and pill actions visually distinct from square paper cards."
+    ],
+    "donts": []
+  }
+}
