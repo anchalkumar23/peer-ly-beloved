@@ -6,9 +6,9 @@ export const Mark = ({ className = "", spin = false }) => (
 );
 
 export const Logo = ({ small }) => (
-  <div className="flex items-center gap-1.5" data-testid="app-logo">
-    <Asterisk aria-hidden="true" className="shrink-0 text-[#a63f30]" size={small ? 22 : 26} />
-    <span className={`${small ? "text-xl" : "text-2xl"} font-extrabold tracking-tight leading-none`}>peer-ly <em className="font-hand text-[#a63f30]">beloved.</em></span>
+  <div className={`inline-flex w-fit shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg bg-[#fae4cf] px-2.5 py-1.5 font-extrabold tracking-tight text-[#25211c] ${small ? "text-base" : "text-xl sm:text-2xl"}`} data-testid="app-logo">
+    <Asterisk aria-hidden="true" className="shrink-0 text-[#a63f30]" size={small ? 19 : 24} strokeWidth={2.6} />
+    <span className="leading-none">peer-ly <em className="font-hand font-bold text-[#8d3025]">beloved.</em></span>
   </div>
 );
 

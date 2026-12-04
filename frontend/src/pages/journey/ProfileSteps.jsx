@@ -16,14 +16,14 @@ export const StepHead = ({ eyebrow, title, sub }) => (
   </div>
 );
 
-export const WelcomeStep = ({ name }) => (
+export const WelcomeStep = ({ name, questionCount }) => (
   <div className="relative">
     <Doodle kind="burst" className="absolute -top-4 right-0" color="#FF5A5F" size={54} />
     <Sticker color="mint" rotate={-4} wiggle>✳ side quest unlocked</Sticker>
     <h1 className="mt-5 font-hand text-5xl leading-[0.95]">Hey {(name || "").split(" ")[0]}, let's make your <span className="text-[#FF5A5F]">Scribbld card</span>.</h1>
-    <p className="mt-4 text-[#5C5C66]">Four tiny profile screens, 28 quick questions, one short hello. Then we reveal your personality and introduce you to people you'd click with.</p>
+    <p className="mt-4 text-[#5C5C66]">Four tiny profile screens, {questionCount} quick questions, one short hello. Then we reveal your personality and introduce you to people you'd click with.</p>
     <div className="mt-8 grid grid-cols-3 gap-3">
-      {[["~20", "minutes", "bg-amber-200", -3], ["28", "questions", "bg-pink-200", 2], ["0", "work stuff", "bg-emerald-200", -1]].map(([n, l, c, r], i) => (
+      {[["~20", "minutes", "bg-amber-200", -3], [questionCount, "questions", "bg-pink-200", 2], ["0", "work stuff", "bg-emerald-200", -1]].map(([n, l, c, r], i) => (
         <motion.div key={l} initial={{ y: 30, opacity: 0 }} animate={{ y: 0, opacity: 1, rotate: r }} transition={{ delay: 0.2 + i * 0.12, type: "spring" }}
           className={`rounded-2xl brutal ${c} p-3 text-center`}>
           <p className="font-hand text-4xl leading-none">{n}</p>
@@ -33,7 +33,7 @@ export const WelcomeStep = ({ name }) => (
     </div>
     <div className="mt-8 rounded-2xl bg-white brutal-sm p-4 text-sm relative">
       <Tape className="-top-3 left-6 -rotate-3" color="tape-pink" />
-      <p><strong>Just for fun.</strong> This isn't a psychological test or a work assessment, and nothing here is used for performance reviews. Skip anything you like; we autosave as you go.</p>
+      <p><strong>Just for fun.</strong> This isn't a psychological test or a work assessment, and nothing here is used for performance reviews. Answer every quiz question and tap Next when you’re ready. We save your progress as you go.</p>
     </div>
   </div>
 );
@@ -47,17 +47,19 @@ export const NameStep = ({ draft, set }) => (
   </>
 );
 
-const TEAMS = ["Design", "Copy", "Strategy", "Client servicing", "Social", "Production", "Tech", "Ops", "HR", "Leadership"];
+// Matches the department picker in Control Room’s Team Feedback.
+const TEAMS = ["Brand Solutions", "Copy", "Design", "Video", "Performance Marketing", "Influencer",
+  "SEO", "Content Production", "Business Development", "HR"];
 
 export const TeamStep = ({ draft, set }) => (
   <>
-    <StepHead eyebrow="profile · 3 of 4" title="Role / team" sub="Whatever label feels right, e.g. “Designer, Brand team”." />
-    <input data-testid="profile-team-input" value={draft.team || ""} maxLength={60} aria-label="Role or team"
-      onChange={(e) => set({ team: e.target.value })} placeholder="Designer, Brand team"
+    <StepHead eyebrow="profile · 3 of 4" title="Your department" sub="Choose your department or type it if it’s missing." />
+    <input data-testid="profile-team-input" value={draft.team || ""} maxLength={60} aria-label="Department"
+      onChange={(e) => set({ team: e.target.value })} placeholder="Choose below or type your department"
       className="w-full h-14 rounded-2xl brutal bg-white px-5 text-lg font-semibold outline-none focus:bg-amber-50" />
     <div className="mt-5 flex flex-wrap gap-2">
       {TEAMS.map((t, i) => (
-        <motion.button key={t} type="button" data-testid={`team-chip-${t.toLowerCase().replace(/\s/g, "-")}`}
+        <motion.button key={t} type="button" aria-pressed={draft.team === t} data-testid={`team-chip-${t.toLowerCase().replace(/\s/g, "-")}`}
           initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.04 }} whileTap={{ scale: 0.92 }}
           onClick={() => set({ team: t })}
           className={`min-h-[40px] px-4 rounded-full text-sm font-semibold brutal-sm ${draft.team === t ? "bg-[#FF5A5F] text-white" : "bg-white hover:bg-amber-50"}`}>

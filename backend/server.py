@@ -2,6 +2,7 @@ import asyncio
 import hashlib
 import logging
 import os
+import re
 import secrets
 import uuid
 from contextlib import suppress
@@ -15,7 +16,7 @@ ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
 
 from authlib.integrations.starlette_client import OAuth, OAuthError  # noqa: E402
-from fastapi import APIRouter, Depends, FastAPI, File, HTTPException, Query, Request, Response, UploadFile  # noqa: E402
+from fastapi import APIRouter, BackgroundTasks, Depends, FastAPI, File, HTTPException, Query, Request, Response, UploadFile  # noqa: E402
 from fastapi.responses import RedirectResponse  # noqa: E402
 from motor.motor_asyncio import AsyncIOMotorClient  # noqa: E402
 from pydantic import BaseModel, Field  # noqa: E402
@@ -25,7 +26,7 @@ from starlette.middleware.sessions import SessionMiddleware  # noqa: E402
 
 import emailer  # noqa: E402
 import storage  # noqa: E402
-from quiz_config import build_questions, compare, compute_archetype  # noqa: E402
+from quiz_config import LEGACY_ANSWERS, build_questions, compare, compute_archetype  # noqa: E402
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -74,8 +75,8 @@ async def ensure_indexes():
 
 async def seed_questions():
     for q in build_questions():
-        options = q.pop("options")
-        await db.questions.update_one({"id": q["id"]}, {"$set": {"options": options}, "$setOnInsert": q}, upsert=True)
+        current_content = {key: q.pop(key) for key in ("options", "followup")}
+        await db.questions.update_one({"id": q["id"]}, {"$set": current_content, "$setOnInsert": q}, upsert=True)
 
 
 def now():
@@ -224,7 +225,7 @@ async def get_questions(active_only=True):
 def public_question(q):
     return {"id": q["id"], "order": q["order"], "section": q["section"], "prompt": q["prompt"], "multi": q["multi"],
             "followup": q.get("followup"),
-            "options": [{"id": o["id"], "label": o["label"], "emoji": o["emoji"], "write_in": o["write_in"], "image": o.get("image")} for o in q["options"]]}
+            "options": [{"id": o["id"], "label": o["label"], "emoji": o["emoji"], "write_in": o["write_in"], "image": o.get("image"), "exclusive": o.get("exclusive", False)} for o in q["options"]]}
 
 
 async def get_profile(uid):
@@ -241,7 +242,7 @@ def own_profile_view(p):
     if not p:
         return None
     out = {k: p.get(k) for k in ("display_name", "team", "fun_fact", "obsession", "welcome_note", "photo_hidden",
-                                 "discoverable", "consent_at", "answers", "step", "completed_at", "archetype", "admin_paused")}
+                                 "discoverable", "consent_at", "answers", "step", "completed_at", "archetype", "admin_paused", "phone_number")}
     out["has_photo"] = bool(p.get("photo_path"))
     out["photo_url"] = f"/api/photos/{p['user_id']}?v={p.get('photo_ver', 1)}" if p.get("photo_path") else None
     return out
@@ -295,6 +296,17 @@ async def list_questions(user=Depends(current_user)):
     return [public_question(q) for q in await get_questions()]
 
 
+def normalize_phone(value: str) -> str:
+    number = re.sub(r"[\s().-]", "", value)
+    if not number:
+        return ""
+    if re.fullmatch(r"[0-9]{10}", number):
+        return "+91" + number
+    if not re.fullmatch(r"\+[1-9][0-9]{7,14}", number):
+        raise HTTPException(400, "Enter a 10-digit Indian number or include your country code, such as +91")
+    return number
+
+
 class ProfilePatch(BaseModel):
     display_name: Optional[str] = Field(None, max_length=40)
     team: Optional[str] = Field(None, max_length=60)
@@ -302,6 +314,7 @@ class ProfilePatch(BaseModel):
     obsession: Optional[str] = Field(None, max_length=160)
     welcome_note: Optional[str] = Field(None, max_length=400)
     photo_hidden: Optional[bool] = None
+    phone_number: Optional[str] = Field(None, max_length=32)
     step: Optional[int] = Field(None, ge=0, le=100)
 
 
@@ -310,6 +323,8 @@ async def update_profile(body: ProfilePatch, user=Depends(current_user)):
     data = {k: (v.strip() if isinstance(v, str) else v) for k, v in body.model_dump(exclude_none=True).items()}
     if "welcome_note" in data and len(data["welcome_note"].split()) > 50:
         raise HTTPException(400, "Welcome note can be up to 50 words")
+    if "phone_number" in data:
+        data["phone_number"] = normalize_phone(data["phone_number"])
     data["updated_at"] = iso(now())
     await db.profiles.update_one({"user_id": user["id"]},
                                  {"$set": data, "$setOnInsert": {"user_id": user["id"], "answers": {}, "discoverable": False,
@@ -320,28 +335,54 @@ async def update_profile(body: ProfilePatch, user=Depends(current_user)):
 
 
 class AnswerIn(BaseModel):
-    selected: List[str] = []
+    selected: list[str] = Field(default_factory=list)
     other: Optional[str] = Field(None, max_length=80)
     followup: Optional[str] = Field(None, max_length=60)
-    skipped: bool = False
+    step: Optional[int] = Field(None, ge=0, le=100)
+
+
+def answer_complete(question, answer, *, allow_legacy=False):
+    options = {option["id"]: option for option in question["options"]}
+    legacy = LEGACY_ANSWERS.get(question["id"], set()) if allow_legacy else set()
+    selected = answer.get("selected") or []
+    return bool(selected and not answer.get("skipped")
+                and all(value in options or value in legacy for value in selected)
+                and (not any(options.get(value, {}).get("write_in") for value in selected)
+                     or (answer.get("other") or "").strip()))
 
 
 @api.put("/profile/answers/{qid}")
 async def save_answer(qid: str, body: AnswerIn, user=Depends(current_user)):
-    q = await db.questions.find_one({"id": qid}, {"_id": 0})
-    if not q:
-        raise HTTPException(404, "Question not found")
-    valid = {o["id"] for o in q["options"]}
-    sel = [s for s in dict.fromkeys(body.selected) if s in valid]
-    if not q["multi"] and len(sel) > 1:
-        sel = sel[:1]
-    ans = {"selected": sel, "other": (body.other or "").strip() or None, "followup": (body.followup or "").strip() or None,
-           "skipped": body.skipped and not sel, "updated_at": iso(now())}
+    question = await db.questions.find_one({"id": qid, "active": True}, {"_id": 0})
+    if not question:
+        raise HTTPException(404, "This question is no longer available. Reload the quiz and try again.")
+    options = {option["id"]: option for option in question["options"]}
+    selected = list(dict.fromkeys(body.selected))
+    if not question["multi"]:
+        selected = selected[:1]
+    exclusive = [value for value in selected if options.get(value, {}).get("exclusive")]
+    if exclusive and len(selected) > 1:
+        raise HTTPException(400, "Choose either a specific answer or the ‘none’ option.")
+    requires_other = any(options.get(value, {}).get("write_in") for value in selected)
+    other = (body.other or "").strip() if requires_other else ""
+    updated_at = iso(now())
+    answer = {
+        "selected": selected,
+        "other": other or None,
+        "followup": ((body.followup or "").strip() or None) if question.get("followup") else None,
+        "skipped": False,
+        "updated_at": updated_at,
+    }
+    if not answer_complete(question, answer):
+        raise HTTPException(400, "Write in your answer before continuing." if requires_other
+                            else "Choose an answer before continuing.")
+    updates = {f"answers.{qid}": answer, "updated_at": updated_at}
+    if body.step is not None:
+        updates["step"] = body.step
     await db.profiles.update_one({"user_id": user["id"]},
-                                 {"$set": {f"answers.{qid}": ans, "updated_at": iso(now())},
-                                  "$setOnInsert": {"user_id": user["id"], "discoverable": False, "created_at": iso(now())}},
-                                 upsert=True)
-    return {"ok": True, "answer": ans}
+                                 {"$set": updates, "$setOnInsert": {"user_id": user["id"],
+                                  "discoverable": False, "created_at": updated_at}}, upsert=True)
+    return {"ok": True, "answer": answer}
 
 
 ALLOWED_IMG = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
@@ -400,17 +441,35 @@ async def get_photo(user_id: str, user=Depends(current_user)):
     return Response(content=data, media_type=ctype, headers={"Cache-Control": "private, max-age=86400"})
 
 
+class CompleteIn(BaseModel):
+    discoverable: bool
+    phone_number: Optional[str] = Field(None, max_length=32)
+
+
 @api.post("/profile/complete")
-async def complete_profile(user=Depends(current_user)):
+async def complete_profile(body: CompleteIn | None = None, user=Depends(current_user)):
     p = await get_profile(user["id"])
     if not p:
         raise HTTPException(400, "Start your profile first")
     missing = [k for k in ("display_name", "team", "fun_fact", "obsession", "welcome_note") if not p.get(k)]
     if missing:
         raise HTTPException(400, f"Missing: {', '.join(missing)}")
-    arch = compute_archetype(await get_questions(), p.get("answers") or {})
-    await db.profiles.update_one({"user_id": user["id"]},
-                                 {"$set": {"archetype": arch, "completed_at": p.get("completed_at") or iso(now()), "updated_at": iso(now())}})
+    questions = await get_questions()
+    answers = p.get("answers") or {}
+    first_missing = next((q for q in questions if not answer_complete(q, answers.get(q["id"]) or {}, allow_legacy=True)), None)
+    if first_missing:
+        raise HTTPException(400, {"message": "Answer every question before revealing your personality.",
+                                  "question_id": first_missing["id"]})
+    timestamp = iso(now())
+    updates = {"archetype": compute_archetype(questions, answers),
+               "completed_at": p.get("completed_at") or timestamp, "updated_at": timestamp}
+    if body is not None:
+        updates.update(discoverable=body.discoverable, step=len(questions) + 6)
+        if body.phone_number is not None:
+            updates["phone_number"] = normalize_phone(body.phone_number)
+        if body.discoverable:
+            updates["consent_at"] = timestamp
+    await db.profiles.update_one({"user_id": user["id"]}, {"$set": updates})
     return own_profile_view(await get_profile(user["id"]))
 
 
@@ -564,8 +623,10 @@ async def list_connections(user=Depends(current_user)):
         if not ou:
             continue
         person = card_view(ou, profs.get(oid) or {})
-        if c["status"] == "accepted":
+        if c["status"] == "accepted" and ou.get("status") == "active":
             person["email"] = ou["email"]
+            if phone := profs.get(oid, {}).get("phone_number"):
+                person["phone_number"] = phone
         item = {"id": c["id"], "status": c["status"], "message": c["message"], "sent_at": c["sent_at"],
                 "seen_at": c.get("seen_at"), "responded_at": c.get("responded_at"), "person": person}
         (incoming if incoming_flag else outgoing).append(item)
@@ -583,16 +644,40 @@ class RespondIn(BaseModel):
     accept: bool
 
 
+async def notify_accepted_pair(sender_id, recipient_id):
+    sender, recipient, sender_profile, recipient_profile = await asyncio.gather(
+        db.users.find_one({"id": sender_id, "status": "active"}),
+        db.users.find_one({"id": recipient_id, "status": "active"}),
+        get_profile(sender_id), get_profile(recipient_id),
+    )
+    if not sender or not recipient or not sender_profile or not recipient_profile:
+        return
+    results = await asyncio.gather(*(
+        emailer.send_match_email(to=viewer["email"], name=match_profile.get("display_name") or match["display_name"],
+                                 match_email=match["email"], match_phone=match_profile.get("phone_number"),
+                                 app_url=PUBLIC_BASE_URL)
+        for viewer, match, match_profile in ((sender, recipient, recipient_profile), (recipient, sender, sender_profile))
+    ), return_exceptions=True)
+    if not all(isinstance(result, str) and result for result in results):
+        logger.warning("One or more accepted connection emails could not be delivered")
+
+
 @api.post("/connections/{cid}/respond")
-async def respond(cid: str, body: RespondIn, user=Depends(current_user)):
+async def respond(cid: str, body: RespondIn, background_tasks: BackgroundTasks, user=Depends(current_user)):
     c = await db.connections.find_one({"id": cid, "recipient_id": user["id"]}, {"_id": 0})
     if not c:
         raise HTTPException(404, "Request not found")
     if c["status"] in ("accepted", "declined"):
         raise HTTPException(400, "Already answered")
     status = "accepted" if body.accept else "declined"
-    await db.connections.update_one({"id": cid}, {"$set": {"status": status, "responded_at": iso(now()),
-                                                           "seen_at": c.get("seen_at") or iso(now())}})
+    result = await db.connections.update_one(
+        {"id": cid, "recipient_id": user["id"], "status": {"$in": ["sent", "seen"]}},
+        {"$set": {"status": status, "responded_at": iso(now()), "seen_at": c.get("seen_at") or iso(now())}},
+    )
+    if not result.matched_count:
+        raise HTTPException(400, "Already answered")
+    if body.accept:
+        background_tasks.add_task(notify_accepted_pair, c["sender_id"], user["id"])
     return {"ok": True, "status": status}
 
 

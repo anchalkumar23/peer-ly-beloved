@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Check, X, Mail } from "lucide-react";
+import { Check, X, Mail, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { api, errMsg } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
@@ -45,6 +45,7 @@ const Item = ({ c, incoming, onRespond, i }) => (
       <div className="mt-3 grid grid-cols-2 gap-2">
         <Btn size="sm" variant="paper" onClick={() => onRespond(c, false)} data-testid={`conn-decline-${c.id}`}><X className="h-4 w-4" /> Decline</Btn>
         <Btn size="sm" onClick={() => onRespond(c, true)} data-testid={`conn-accept-${c.id}`}><Check className="h-4 w-4" /> Accept</Btn>
+        <p className="col-span-2 text-xs text-[#63564c]">Accepting shares your work email and any phone number you’ve added for matching.</p>
       </div>
     )}
     {incoming && c.status === "declined" && <p className="mt-3 text-xs text-[#5C5C66]">You declined. They won't be told why.</p>}
@@ -53,6 +54,10 @@ const Item = ({ c, incoming, onRespond, i }) => (
       <a href={`mailto:${c.person.email}`} className="mt-3 flex items-center gap-2 rounded-xl bg-emerald-100 border-2 border-[#1E1E24] px-3 py-2 text-sm font-semibold break-all" data-testid={`conn-email-${c.id}`}>
         <Mail className="h-4 w-4 shrink-0" /> You're connected! Find them at {c.person.email}
       </a>
+    )}
+    {c.status === "accepted" && c.person.phone_number && (
+      <a href={`tel:${c.person.phone_number}`} className="mt-2 flex items-center gap-2 rounded-xl border border-[#cfc4b2] px-3 py-2 text-sm font-semibold"
+        data-testid={`conn-phone-${c.id}`}><Phone className="h-4 w-4 shrink-0" /> {c.person.phone_number}</a>
     )}
   </motion.article>
 );

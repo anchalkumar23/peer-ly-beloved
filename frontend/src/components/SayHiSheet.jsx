@@ -76,7 +76,7 @@ export const SayHiSheet = ({ person, onClose, onSent }) => {
               <Avatar name={person.display_name} url={person.photo_url} size={56} />
               <div>
                 <DrawerTitle className="font-hand text-3xl font-normal">Say hi to {person.display_name.split(" ")[0]}</DrawerTitle>
-                <DrawerDescription className="text-xs">Not a chat: they get one hello and can accept or decline.</DrawerDescription>
+                <DrawerDescription className="text-xs">If they accept, you’ll both get each other’s work email and any phone number shared for matching.</DrawerDescription>
               </div>
             </div>
             <AnimatePresence mode="wait">

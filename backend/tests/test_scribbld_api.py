@@ -25,9 +25,11 @@ def complete_user(s, name="TEST_User", discoverable=True, answers=None):
     r = s.put(f"{API}/profile", json={"team": "Design", "fun_fact": "TEST fact", "obsession": "TEST obsession",
                                       "welcome_note": "Hi there this is a TEST note", "step": 34})
     assert r.status_code == 200
-    for qid, sel in (answers or {"food": ["food_0", "food_1"], "dessert": ["dessert_1"], "brainstorm": ["brainstorm_0"],
-                                 "shows": ["shows_0", "shows_1"], "anime": ["anime_0"]}).items():
-        assert s.put(f"{API}/profile/answers/{qid}", json={"selected": sel}).status_code == 200
+    preferred = answers or {"food": ["food_0", "food_1"], "dessert": ["dessert_1"], "brainstorm": ["brainstorm_0"],
+                            "shows": ["shows_0", "shows_1"], "anime": ["anime_0"]}
+    for q in s.get(f"{API}/questions").json():
+        selected = preferred.get(q["id"]) or [next(o["id"] for o in q["options"] if not o["write_in"])]
+        assert s.put(f"{API}/profile/answers/{q['id']}", json={"selected": selected}).status_code == 200
     r = s.post(f"{API}/profile/complete")
     assert r.status_code == 200, r.text
     assert s.put(f"{API}/profile/visibility", json={"discoverable": discoverable}).status_code == 200
@@ -84,12 +86,13 @@ class TestProfile:
         assert area["options"][6]["write_in"] is True
         assert next(q for q in qs if q["id"] == "food")["followup"]
         assert s.post(f"{API}/me/name", json={"display_name": "TEST_Quiz"}).status_code == 200
-        # autosave
-        r = s.put(f"{API}/profile/answers/area", json={"selected": ["area_6"], "other": "Pune, Baner"})
+        # A valid answer and its resume step are written together.
+        r = s.put(f"{API}/profile/answers/area", json={"selected": ["area_6"], "other": "Pune, Baner", "step": 12})
         assert r.json()["answer"]["other"] == "Pune, Baner"
         r = s.put(f"{API}/profile/answers/dessert", json={"selected": ["dessert_0", "dessert_1"]})
         assert r.json()["answer"]["selected"] == ["dessert_0"]  # single-select trimmed
-        s.put(f"{API}/profile", json={"step": 12})
+        assert s.put(f"{API}/profile/answers/weather", json={"selected": []}).status_code == 400
+        assert s.put(f"{API}/profile/answers/area", json={"selected": ["area_6"]}).status_code == 400
         me = s.get(f"{API}/auth/me").json()
         assert me["profile"]["step"] == 12
         assert me["profile"]["answers"]["area"]["selected"] == ["area_6"]

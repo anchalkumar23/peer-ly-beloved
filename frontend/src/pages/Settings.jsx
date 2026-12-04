@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { api, errMsg } from "@/lib/api";
 import { useAuth } from "@/context/AuthContext";
+import { MatchPhoneField } from "@/components/MatchPhoneField";
 import { AppShell } from "@/components/scrap/Shell";
 import { Btn, Eyebrow } from "@/components/scrap/Scrap";
 
@@ -24,6 +25,23 @@ export default function Settings() {
   const nav = useNavigate();
   const p = user.profile;
   const [busy, setBusy] = useState(false);
+  const [phone, setPhone] = useState(p.phone_number || "");
+  const [savingPhone, setSavingPhone] = useState(false);
+
+  async function savePhone(event) {
+    event.preventDefault();
+    setSavingPhone(true);
+    try {
+      const { data } = await api.put("/profile", { phone_number: phone });
+      setPhone(data.phone_number || "");
+      await refresh();
+      toast.success("Contact settings saved.");
+    } catch (error) {
+      toast.error(errMsg(error));
+    } finally {
+      setSavingPhone(false);
+    }
+  }
 
   const toggle = async (fn) => {
     try {
@@ -58,6 +76,11 @@ export default function Settings() {
           <Btn size="sm" variant="yellow" onClick={() => nav("/journey?step=1")} data-testid="settings-edit-btn">Edit</Btn>
         </Row>
       </div>
+      <form onSubmit={savePhone} className="mt-6 rounded-xl border border-[#cfc4b2] bg-white p-4">
+        <MatchPhoneField value={phone} onChange={setPhone} />
+        <Btn type="submit" size="sm" variant="paper" loading={savingPhone} className="mt-3"
+          disabled={phone.trim() === (p.phone_number || "")}>Save contact settings</Btn>
+      </form>
       <div className="mt-10 space-y-3">
         <Btn variant="paper" className="w-full" onClick={logout} data-testid="settings-logout-btn"><LogOut className="h-4 w-4" /> Sign out</Btn>
         <AlertDialog>

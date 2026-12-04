@@ -132,3 +132,20 @@ async def send_hello_email(*, to: str, recipient_name: str, sender_name: str, ap
         '</td></tr></table></td></tr></table>'
     )
     return await send_email(to=to, subject=subject, html=html)
+
+
+
+async def send_match_email(*, to: str, name: str, match_email: str, match_phone: str | None, app_url: str) -> str | None:
+    subject = f"You made a connection on {EMAIL_FROM_NAME}"
+    inbox = escape(app_url.rstrip("/") + "/inbox")
+    address = escape(match_email)
+    phone = escape(match_phone) if match_phone else None
+    phone_line = f'<p>Phone: <a href="tel:{phone}">{phone}</a></p>' if phone else ""
+    html = (
+        '<div style="font:16px/1.5 Arial,sans-serif;color:#1E1E24;max-width:480px;margin:24px auto;padding:16px">'
+        f"<h1>You and {escape(name)} are connected!</h1>"
+        f'<p>Work email: <a href="mailto:{address}">{address}</a></p>'
+        f"{phone_line}"
+        f'<p><a href="{inbox}">Open your Peer-ly Beloved inbox</a></p></div>'
+    )
+    return await send_email(to=to, subject=subject, html=html)

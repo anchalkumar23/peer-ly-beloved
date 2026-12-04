@@ -12,4 +12,7 @@ if len(sys.argv) > 2 and sys.argv[2] == "wipe":
     sys.exit()
 s.post(f"{API}/me/name", json={"display_name": email.split("@")[0].title()})
 s.put(f"{API}/profile", json={"team": "Ops", "fun_fact": "admin", "obsession": "admin", "welcome_note": "hello", "step": 34})
+for q in s.get(f"{API}/questions").json():
+    first = next(o["id"] for o in q["options"] if not o["write_in"])
+    s.put(f"{API}/profile/answers/{q['id']}", json={"selected": [first]}).raise_for_status()
 print(s.post(f"{API}/profile/complete").status_code, s.put(f"{API}/profile/visibility", json={"discoverable": False}).status_code)

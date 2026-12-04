@@ -12,9 +12,9 @@ for email, name, team in PEOPLE:
     s.post(f"{API}/me/name", json={"display_name": name})
     qs = s.get(f"{API}/questions").json()
     for q in qs:
-        opts = [o["id"] for o in q["options"] if not o["write_in"]]
-        sel = random.sample(opts, k=random.randint(1, 3)) if q["multi"] else [random.choice(opts)]
-        s.put(f"{API}/profile/answers/{q['id']}", json={"selected": sel})
+        opts = [o["id"] for o in q["options"] if not o["write_in"] and not o.get("exclusive")]
+        sel = random.sample(opts, k=random.randint(1, min(3, len(opts)))) if q["multi"] else [random.choice(opts)]
+        s.put(f"{API}/profile/answers/{q['id']}", json={"selected": sel}).raise_for_status()
     s.put(f"{API}/profile", json={"team": team, "fun_fact": f"{name.split()[0]} can juggle three chai cups",
                                   "obsession": "The new bao place in Bandra", "welcome_note": "Hey! Looks like we'd click. Coffee sometime?", "step": 35})
     s.post(f"{API}/profile/complete").raise_for_status()

@@ -156,7 +156,7 @@ RAW = [
         ("Kangana Ranaut and Hrithik Roshan", "🍿", "S", "would both sit between Kangana and Hrithik"),
         ("Kareena Kapoor and Shahid Kapoor", "🚂", "C", "picked the Jab We Met seat"),
         ("Salman khan and Aishwarya Rai", "🎬", "R", "would both sit between Salman and Aishwarya"),
-        ("Karan Johar and Kangana Ranaut", "☕", "S", "picked the Koffee with Karan seat"),
+        ("Karan Johar and Farah Khan", "☕", "S", "would both sit between Karan and Farah"),
         ("Selena Gomez & Justin Bieber", "🎤", "G", "would both sit between Selena and Justin"),
         ("Johnny Depp & Amber Heard", "⚖️", "R", "picked the courtroom-drama seat")]),
     ("camera", "you", "What takes up the most space in your camera roll?", True, "interest", 0.8, "have camera rolls full of {x}", [
@@ -170,7 +170,19 @@ WRITE_IN_LABELS = {"Elsewhere (write your city and area)", "Something else (writ
 OPTION_IMAGES = {"meme_0": "/memes/jethalal.jpg", "meme_1": "/memes/baburao.jpg", "meme_2": "/memes/pawri.jpg", "meme_3": "/memes/elegant.webp",
                  "meme_4": "/memes/moye.jpg", "meme_5": "/memes/distracted.jpg", "meme_6": "/memes/yelling.jpg",
                  "meme_7": "/memes/drake.jpg"}
-FOLLOWUPS = {"food": {"prompt": "Got a go-to lunch spot near office? (optional)", "placeholder": "e.g. that tiny dosa place", "max": 60}}
+FOLLOWUPS = {
+    "food": {"prompt": "Got a go-to lunch spot near office? (optional)", "placeholder": "e.g. that tiny dosa place", "max": 60},
+    "shows": {"prompt": "Any actors or voice artists you love? (optional)", "placeholder": "Name a favourite", "max": 60},
+    "bollywood": {"prompt": "Any Bollywood artists you love? (optional)", "placeholder": "An actor, singer or filmmaker", "max": 60},
+    "music": {"prompt": "Which music artists do you love? (optional)", "placeholder": "A singer, band or composer", "max": 60},
+}
+OTHER_QUESTIONS = {"food", "dessert", "evening", "weekend", "shows", "rewatch", "music", "save",
+                   "meme", "catchup", "seat", "camera"}
+NONE_OPTIONS = {"shows": "I haven’t watched any of these", "music": "I rarely listen to music",
+                "save": "None of these", "dessert": "I’m not a dessert person", "meme": "None of these"}
+# The old seat_4 represented a different pair. Keep old answers distinct from the new choice.
+LEGACY_ANSWERS = {"seat": {"seat_4"}}
+
 
 
 def build_questions():
@@ -178,10 +190,17 @@ def build_questions():
     for order, (qid, section, prompt, multi, group, weight, phrase, opts) in enumerate(RAW, start=1):
         options = []
         for i, (label, emoji, tags, share) in enumerate(opts):
+            option_id = "seat_karan_farah" if qid == "seat" and i == 4 else f"{qid}_{i}"
             options.append({
-                "id": f"{qid}_{i}", "label": label, "emoji": emoji, "tags": list(tags),
-                "share": share, "write_in": label in WRITE_IN_LABELS, "image": OPTION_IMAGES.get(f"{qid}_{i}"),
+                "id": option_id, "label": label, "emoji": emoji, "tags": list(tags),
+                "share": share, "write_in": label in WRITE_IN_LABELS, "image": OPTION_IMAGES.get(option_id),
             })
+        if qid in OTHER_QUESTIONS:
+            options.append({"id": f"{qid}_other", "label": "Other (write it in)", "emoji": "✏️",
+                            "tags": [], "share": None, "write_in": True})
+        if qid in NONE_OPTIONS:
+            options.append({"id": f"{qid}_none", "label": NONE_OPTIONS[qid], "emoji": "○",
+                            "tags": [], "share": None, "write_in": False, "exclusive": True})
         out.append({
             "id": qid, "order": order, "section": section, "prompt": prompt, "multi": multi,
             "group": group, "weight": weight, "phrase": phrase, "options": options,
@@ -248,8 +267,9 @@ def compare(questions, a_answers, b_answers):
     totals = {g: [0.0, 0.0] for g in GROUP_WEIGHTS}
     commons = []
     for q in questions:
-        a = set((a_answers.get(q["id"]) or {}).get("selected") or [])
-        b = set((b_answers.get(q["id"]) or {}).get("selected") or [])
+        matchable = {o["id"] for o in q["options"] if not o["write_in"] and not o.get("exclusive")}
+        a = matchable.intersection((a_answers.get(q["id"]) or {}).get("selected") or [])
+        b = matchable.intersection((b_answers.get(q["id"]) or {}).get("selected") or [])
         if not a or not b:
             continue
         shared = a & b

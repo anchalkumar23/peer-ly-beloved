@@ -3,6 +3,7 @@ import { Eye, EyeOff, Check, X } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { capWords, wordCount } from "@/lib/api";
 import { Tape, Sticker } from "@/components/scrap/Scrap";
+import { MatchPhoneField } from "@/components/MatchPhoneField";
 import { Avatar } from "@/components/Avatar";
 import { StepHead } from "./ProfileSteps";
 
@@ -52,7 +53,7 @@ export const NoteStep = ({ draft, set, profile }) => {
 const SEEN = ["Your name, photo and role/team", "Your fun fact and current obsession", "Your personality archetype", "Things you have in common with them"];
 const HIDDEN = ["Your individual quiz answers", "Your welcome note (until you send it)", "Anything to your manager or for reviews"];
 
-export const ConsentStep = ({ discoverable, setDiscoverable }) => (
+export const ConsentStep = ({ discoverable, setDiscoverable, phone, setPhone }) => (
   <>
     <StepHead eyebrow="your call" title="Want coworkers to find you?" sub="Off by default. Switch it on to appear in other people's ‘People to meet’." />
     <motion.label animate={{ backgroundColor: discoverable ? "#A7F3D0" : "#FFFFFF" }}
@@ -74,6 +75,9 @@ export const ConsentStep = ({ discoverable, setDiscoverable }) => (
         <ul className="mt-3 space-y-2 text-sm">{HIDDEN.map((s) => <li key={s} className="flex gap-2"><X className="h-4 w-4 mt-0.5 text-[#E0484D] shrink-0" />{s}</li>)}</ul>
       </div>
     </div>
-    <p className="mt-4 text-xs text-[#5C5C66]">You can pause this or delete your profile any time in Settings.</p>
+    <div className="mt-6 max-w-lg">
+      <MatchPhoneField value={phone} onChange={setPhone} />
+    </div>
+    <p className="mt-4 text-xs text-[#5C5C66]">You can update your number, change visibility, or delete your profile in Settings.</p>
   </>
 );
