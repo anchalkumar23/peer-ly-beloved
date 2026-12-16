@@ -24,4 +24,4 @@ Use the Peer-ly Beloved wordmark from the supplied design reference. Keep the vo
 
 ## Evidence on hand
 
-The meeting transcript records the product and redesign brief. The supplied screenshot and exported chat PDF and HTML provide the design and character references. The gallery uses labeled AI-generated photography pending approved agency photos.
+The meeting transcript records the product and redesign brief. The supplied screenshot and exported chat PDF and HTML provide the design and character references. The gallery uses photos supplied by Scribbld.

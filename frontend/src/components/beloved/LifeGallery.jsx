@@ -2,12 +2,15 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
 const moments = [
-  { image: "chai", title: "The chai break", alt: "Two colleagues laughing over cups of chai" },
-  { image: "ideas", title: "Ideas in progress", alt: "Two colleagues looking at print proofs in a colorful studio" },
-  { image: "after-hours", title: "One last snack", alt: "Friends sharing snacks around a table" },
-  { image: "court", title: "After-hours rally", alt: "Two coworkers holding badminton rackets on an indoor court" },
-  { image: "books", title: "One more chapter", alt: "Several people looking through books together" },
-  { image: "studio", title: "Around the studio", alt: "Three colleagues laughing around a creative worktable" },
+  { image: "team-outside", title: "Everyone in the frame", alt: "Scribbld teammates crowd together for a selfie outside", focus: "center 54%" },
+  { image: "millennial-achievers", title: "Millennial Achievers 2025", alt: "Three teammates pose with a Millennial Achievers trophy", focus: "center 44%" },
+  { image: "sheet-mask-break", title: "Sheet mask break", alt: "Teammates wearing skincare sheet masks pose together in the office", focus: "center 60%" },
+  { image: "office-blues", title: "The blue-and-white crew", alt: "Five teammates in blue and white pose by the office bookshelf", focus: "center 41%" },
+  { image: "expo-day", title: "A day at the expo", alt: "Three teammates pose outside a busy trade show", focus: "center 58%" },
+  { image: "shop-selfie", title: "Tiny figures, big smiles", alt: "Five teammates take a selfie while holding up miniature figures", focus: "center 43%" },
+  { image: "under-the-lanterns", title: "Under the lanterns", alt: "The team poses under colorful lanterns and string lights", focus: "center 77%" },
+  { image: "awards-selfie", title: "An awards night selfie", alt: "Three teammates smile for a close-up selfie at the awards", focus: "94% center" },
+  { image: "party-portrait", title: "All dressed up", alt: "Six teammates pose in front of a gold fringe backdrop", focus: "center 47%" },
 ];
 
 export const lifeImage = (name) => `${process.env.PUBLIC_URL}/life/${name}.webp`;
@@ -124,7 +127,7 @@ export default function LifeGallery() {
       <div className="beloved-bound life-heading">
         <div>
           <h2 id="life-title">Just another <em>Tuesday.</em></h2>
-          <p>Chai breaks, big ideas, and the bits in between.</p>
+          <p>Awards nights, office antics, and the bits in between.</p>
         </div>
         <div className="life-controls" aria-label="Scroll photos">
           <button type="button" onClick={() => scrollPhotos(-1)} aria-label="Scroll to previous photos" disabled={edges.start}>
@@ -137,19 +140,18 @@ export default function LifeGallery() {
       </div>
 
       <ul className="life-track" ref={track}>
-        {moments.map(({ image, title, alt }, index) => (
+        {moments.map(({ image, title, focus }, index) => (
           <li key={image}>
             <button type="button" className="life-print" data-life-photo onClick={(event) => openPhoto(index, event)}
               aria-label={`View photo: ${title}`} aria-haspopup="dialog">
               <span className="life-print-art">
-                <img src={lifeImage(image)} alt={alt} width="512" height="512" loading="lazy" draggable="false" />
+                <img src={lifeImage(image)} alt="" style={{ objectPosition: focus }} loading="lazy" draggable="false" />
               </span>
               <span className="life-print-caption">{title}<ArrowUpRight size={15} aria-hidden="true" /></span>
             </button>
           </li>
         ))}
       </ul>
-      <p className="beloved-bound life-credit">Illustrative imagery · AI-generated</p>
       <div className="life-cursor" aria-hidden="true" ref={cursor}><span>View <ArrowUpRight size={13} /></span></div>
 
       <dialog className="life-dialog" ref={dialog} aria-labelledby="life-dialog-title" onKeyDown={handleKeys}
@@ -160,11 +162,11 @@ export default function LifeGallery() {
           <button type="button" className="life-close" onClick={() => dialog.current.close()} aria-label="Close photo">
             <X aria-hidden="true" />
           </button>
-          <img key={moment.image} src={lifeImage(moment.image)} alt={moment.alt} width="512" height="512" />
+          <img key={moment.image} src={lifeImage(moment.image)} alt={moment.alt} loading="lazy" />
           <div className="life-dialog-bar">
             <div aria-live="polite">
               <h3 id="life-dialog-title">{moment.title}</h3>
-              <p>{selected + 1} of {moments.length} · Illustrative image</p>
+              <p>{selected + 1} of {moments.length}</p>
             </div>
             <div className="life-controls">
               <button type="button" onClick={() => changePhoto(-1)} aria-label="Previous photo"><ArrowLeft aria-hidden="true" /></button>

@@ -288,7 +288,6 @@ html:has(.beloved) {
   .life-print:hover img { transform: scale(1.045); }
 }
 .life-print:focus-visible { transform: rotate(0); }
-.life-credit { padding-top: .95rem; font-size: .78rem; color: #474f3d; }
 .life-cursor {
   position: fixed;
   top: 0;
