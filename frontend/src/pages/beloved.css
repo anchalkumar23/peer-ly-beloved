@@ -370,6 +370,7 @@ html:has(.beloved) {
 }
 .club-list svg { color: var(--beloved-red); }
 .club-list h3 { font-size: 1.05rem; font-weight: 800; }
+.club-status { display: block; margin-bottom: .25rem; color: var(--beloved-red); font-size: .8rem; font-weight: 700; }
 .club-list p { max-width: 42ch; color: var(--beloved-muted); margin-top: .3rem; line-height: 1.5; }
 .beloved-auth { color: var(--beloved-muted); }
 .beloved-dev-form { display: grid; gap: .8rem; max-width: 25rem; }

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
 const moments = [
+  { image: "pickleball", title: "Pickleball with the team", alt: "Scribbld teammates in matching white shirts pose together on a pickleball court", focus: "center" },
   { image: "millennial-achievers", title: "Millennial Achievers 2025", alt: "Three teammates pose with a Millennial Achievers trophy", focus: "center 44%" },
   { image: "sheet-mask-break", title: "Sheet mask break", alt: "Teammates wearing skincare sheet masks pose together in the office", focus: "center 60%" },
   { image: "office-blues", title: "The blue-and-white crew", alt: "Five teammates in blue and white pose by the office bookshelf", focus: "center 41%" },

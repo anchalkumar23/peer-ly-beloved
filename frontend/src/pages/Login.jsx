@@ -53,7 +53,11 @@ function Clubs() {
           </li>
           <li>
             <Trophy aria-hidden="true" />
-            <div><h3>Athletic Club</h3><p>Cricket, pickleball, padel or badminton. A reason to get moving together after work.</p></div>
+            <div>
+              <span className="club-status">Coming up</span>
+              <h3>Athletic Club</h3>
+              <p>Cricket, pickleball, padel or badminton. A reason to get moving together after work.</p>
+            </div>
           </li>
         </ul>
       </div>
