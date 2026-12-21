@@ -65,6 +65,7 @@ html:has(.beloved) {
 .beloved-wordmark svg { flex: none; }
 .beloved-wordmark em { font-family: var(--beloved-serif); }
 .beloved-header nav { display: flex; gap: clamp(1rem, 3vw, 2.75rem); }
+.beloved-header nav:last-child { grid-column: 2 / -1; justify-self: end; }
 .beloved-header nav a, .beloved-header-action {
   display: inline-flex;
   align-items: center;
@@ -99,7 +100,7 @@ html:has(.beloved) {
   gap: .7rem;
   margin-top: 1.5rem;
 }
-.beloved-primary, .beloved-microsoft {
+.beloved-primary {
   display: inline-flex;
   justify-content: center;
   align-items: center;
@@ -113,15 +114,8 @@ html:has(.beloved) {
 }
 .beloved-primary { background: var(--beloved-red); color: white; }
 .beloved-primary:hover { background: #843226; }
-.beloved-primary:active, .beloved-microsoft:not(:disabled):active { transform: scale(.97); }
+.beloved-primary:active { transform: scale(.97); }
 .beloved-primary:disabled { opacity: .7; }
-.beloved-microsoft {
-  border: 1px solid var(--beloved-line);
-  background: #fff9ed;
-  color: var(--beloved-ink);
-}
-.beloved-microsoft:not(:disabled):hover { background: #eee3d2; }
-.beloved-microsoft:disabled { opacity: .72; cursor: default; }
 .beloved-auth-note { color: var(--beloved-muted); margin-top: .65rem; font-size: .78rem; }
 .beloved-error { margin-top: .85rem; color: #8d2d25; font-size: .9rem; font-weight: 700; }
 
@@ -400,7 +394,7 @@ html:has(.beloved) {
 
 @media (max-width: 640px) {
   .beloved-header-inner { grid-template-columns: 1fr auto; min-height: 4rem; gap: .35rem 1rem; }
-  .beloved-header nav { grid-row: 2; grid-column: 1 / -1; gap: 1.3rem; }
+  .beloved-header nav, .beloved-header nav:last-child { grid-row: 2; grid-column: 1 / -1; justify-self: start; gap: 1.3rem; }
   .beloved-hero { padding-block-start: 2.65rem; }
   .beloved-intro h1 { font-size: clamp(2.55rem, 10vw, 4.1rem); }
   .beloved-cover { margin-top: 1.8rem; }

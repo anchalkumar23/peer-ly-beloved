@@ -14,13 +14,6 @@ const ERRORS = {
   departed: "This account is no longer active. Talk to HR if that's a mistake.",
 };
 
-const MsIcon = () => (
-  <svg viewBox="0 0 21 21" width="20" height="20" aria-hidden="true">
-    <path fill="#F25022" d="M1 1h9v9H1z" /><path fill="#7FBA00" d="M11 1h9v9h-9z" />
-    <path fill="#00A4EF" d="M1 11h9v9H1z" /><path fill="#FFB900" d="M11 11h9v9h-9z" />
-  </svg>
-);
-
 function CoverCharacters() {
   return (
     <figure className="beloved-cover" aria-hidden="true">
@@ -109,12 +102,8 @@ export default function Login() {
             <a href="#life">Life at Scribbld</a>
             <a href="#clubs">Clubs</a>
           </nav>
-          {user ? (
+          {user && (
             <Link className="beloved-header-action" to="/me">My card <ArrowUpRight size={15} aria-hidden="true" /></Link>
-          ) : config?.microsoft ? (
-            <a className="beloved-header-action" href={microsoftLogin}>Sign in <ArrowUpRight size={15} aria-hidden="true" /></a>
-          ) : (
-            <a className="beloved-header-action" href="#sign-in">Sign in <ArrowUpRight size={15} aria-hidden="true" /></a>
           )}
         </div>
       </header>
@@ -134,12 +123,6 @@ export default function Login() {
                   Find My People <ArrowUpRight size={19} aria-hidden="true" />
                 </a>
               )}
-              {!user && (
-                <button className="beloved-microsoft" type="button" data-testid="ms-signin-btn" disabled={!config?.microsoft}
-                  onClick={() => window.location.assign(microsoftLogin)}>
-                  <MsIcon /> Sign in with Microsoft
-                </button>
-              )}
             </div>
             {!user && config?.microsoft && <p className="beloved-auth-note">Use your Scribbld Microsoft account.</p>}
             {!user && err && <p className="beloved-error" role="alert" data-testid="login-error">{err}</p>}
@@ -158,14 +141,10 @@ export default function Login() {
         <LifeGallery />
         <Clubs />
 
-        {(user || config?.microsoft) && (
+        {user && (
           <section className="beloved-bound beloved-closing" aria-labelledby="closing-title">
             <h2 id="closing-title">You already work here.<br /><em>Now find your people.</em></h2>
-            {user ? (
-              <Link to="/people" className="beloved-primary">Find My People <ArrowUpRight size={18} aria-hidden="true" /></Link>
-            ) : (
-              <a href={startUrl} className="beloved-primary">Let’s get acquainted <ArrowUpRight size={18} aria-hidden="true" /></a>
-            )}
+            <Link to="/people" className="beloved-primary">Find My People <ArrowUpRight size={18} aria-hidden="true" /></Link>
           </section>
         )}
 

@@ -49,7 +49,7 @@ export const NameStep = ({ draft, set }) => (
 
 // Matches the department picker in Control Room’s Team Feedback.
 const TEAMS = ["Brand Solutions", "Copy", "Design", "Video", "Performance Marketing", "Influencer",
-  "SEO", "Content Production", "Business Development", "HR"];
+  "SEO", "Content Production", "Business Development", "HR", "Other"];
 
 export const TeamStep = ({ draft, set }) => (
   <>
