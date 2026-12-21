@@ -166,11 +166,11 @@ The cover pairs a centered headline and copy with the supplied blue, mustard, an
 
 ### Process and club rows
 
-The three process cards use tinted paper, italic step numerals, bold sans-serif titles, and plain supporting copy. On phones the numeral moves to the left and spans the title and copy. Book Club and Athletics Club use two stacked rows with vermilion line icons and thin rules.
+The three process cards use tinted paper, italic step numerals, bold sans-serif titles, and plain supporting copy. On phones the numeral moves to the left and spans the title and copy. Book Club and Athletic Club use two stacked rows with vermilion line icons and thin rules.
 
 ### Photo wall and lightbox
 
-Nine swipeable prints use edge-to-edge Scribbld photography within the mat, `1.16` image crops, and italic captions with up-right arrows. Adjacent prints alternate a 3° tilt and the second print in each pair sits lower. Circular rail arrows advance one print and dim at the rail ends.
+Six swipeable prints use edge-to-edge Scribbld photography within the mat, `1.16` image crops, and italic captions with up-right arrows. Adjacent prints alternate a 3° tilt and the second print in each pair sits lower. Circular rail arrows advance one print and dim at the rail ends.
 
 With a fine hover pointer, the active print lifts 6px, straightens, and scales to 112%. Its photo zooms slightly and the circular mustard View label follows the mouse. Keyboard focus straightens the print and displays the blue outline. Tap, mouse, and keyboard activation open the lightbox. Its photo, caption, position, and previous and next controls can be navigated with the left and right arrow keys. Escape, the close button, and a backdrop click close it and return focus to the opening print.
 

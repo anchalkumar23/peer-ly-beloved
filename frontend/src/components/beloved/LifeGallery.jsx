@@ -2,15 +2,12 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, ArrowUpRight, X } from "lucide-react";
 
 const moments = [
-  { image: "team-outside", title: "Everyone in the frame", alt: "Scribbld teammates crowd together for a selfie outside", focus: "center 54%" },
   { image: "millennial-achievers", title: "Millennial Achievers 2025", alt: "Three teammates pose with a Millennial Achievers trophy", focus: "center 44%" },
   { image: "sheet-mask-break", title: "Sheet mask break", alt: "Teammates wearing skincare sheet masks pose together in the office", focus: "center 60%" },
   { image: "office-blues", title: "The blue-and-white crew", alt: "Five teammates in blue and white pose by the office bookshelf", focus: "center 41%" },
-  { image: "expo-day", title: "A day at the expo", alt: "Three teammates pose outside a busy trade show", focus: "center 58%" },
+  { image: "expo-day", title: "A day in Dubai", alt: "Three teammates pose outside a busy trade show in Dubai", focus: "center 58%" },
   { image: "shop-selfie", title: "Tiny figures, big smiles", alt: "Five teammates take a selfie while holding up miniature figures", focus: "center 43%" },
   { image: "under-the-lanterns", title: "Under the lanterns", alt: "The team poses under colorful lanterns and string lights", focus: "center 77%" },
-  { image: "awards-selfie", title: "An awards night selfie", alt: "Three teammates smile for a close-up selfie at the awards", focus: "94% center" },
-  { image: "party-portrait", title: "All dressed up", alt: "Six teammates pose in front of a gold fringe backdrop", focus: "center 47%" },
 ];
 
 export const lifeImage = (name) => `${process.env.PUBLIC_URL}/life/${name}.webp`;

@@ -20,7 +20,7 @@ The existing React app provides work-account sign-in, a guided questionnaire, pe
 
 ## Brand commitments
 
-Use the Peer-ly Beloved wordmark from the supplied design reference. Keep the voice warm, readable, and specific to agency life. Show a photo wall for “Just another Tuesday” and preview the Book Club and Athletics Club ideas discussed in the meeting.
+Use the Peer-ly Beloved wordmark from the supplied design reference. Keep the voice warm, readable, and specific to agency life. Show a photo wall for “Just another Tuesday” and preview the Book Club and Athletic Club ideas discussed in the meeting.
 
 ## Evidence on hand
 
